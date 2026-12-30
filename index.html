@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24262a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><title>Klimarechner</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0d0e10;color:#ddd;font:12px Roboto,system-ui,sans-serif}
+main{max-width:520px;margin:auto;min-height:100dvh;background:#24262a;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 12px)}
+header{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.04em;margin:0 2px 6px}header span{font-weight:400;font-style:italic;color:#999}
+#d{background:#101a12;border:5px solid #08090a;border-radius:6px;height:30dvh;min-height:190px;overflow:auto;padding:8px;color:#8ee88e;font:12px/1.35 "Courier New",monospace}
+#d.full{position:fixed;inset:0;height:100dvh;z-index:9;border-radius:0;padding-top:calc(env(safe-area-inset-top) + 10px)}
+.row{display:grid;grid-template-columns:38px 52px 1fr;gap:6px;padding:4px 0;border-bottom:1px dotted #294029}
+.row b{color:var(--c)}.KAT{--c:#ff8a73}.STUDIE{--c:#8cc8ff}.PREIS{--c:#ffd35c}.KETTE{--c:#d7a6ff}
+#f{display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px}.full #f{display:flex}
+#f button{height:32px;padding:0 9px}
+h2{font-size:10px;font-weight:700;margin:8px 2px 3px;color:var(--a)}
+.g{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px 4px}
+button{height:31px;min-width:0;overflow:hidden;white-space:nowrap;border:0;border-radius:5px;background:#101113;color:#eee;font:700 10px Roboto,system-ui,sans-serif;box-shadow:0 3px 0 #050506}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #050506}button:focus-visible{outline:2px solid #fff}
+.m{--a:#9fd8c4}.g.m button{color:#9fd8c4}
+.x{--a:#ff8a73}.g.x button{background:#8d2f27}
+h2{display:block}
+.k{--a:#8cc8ff}.g.k button{background:#1f4b78}
+.z{--a:#e9e2cf}.g.z button{background:#e9e2cf;color:#1b1b1b;height:38px;font-size:11px}
+.f{--a:#aaa}.g.f button{background:#4a4d54}
+.p{--a:#ffd35c}.g.p button{color:#ffd35c}
+#scan{width:100%;height:42px;margin-top:12px;background:#e8821e;color:#111;font-size:13px}
+main{height:100dvh;display:flex;flex-direction:column}
+#d{flex:1 1 0;height:auto;min-height:120px}#d.full{height:100dvh}
+header,h2,.g,.cols,#scan{flex:none}
+.bar{opacity:.6;padding-bottom:3px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
+.g{gap:4px 3px}h2{margin:6px 1px 3px}
+.g button,.g.z button{height:clamp(25px,3.9dvh,34px);font-size:9px;padding:0}
+#scan{height:36px;margin-top:8px}
+header{align-items:center}
+#edit{height:24px;padding:0 10px;font-size:10px}
+.g button,#scan,#edit{border-radius:9px 9px 13px 13px/8px 8px 15px 15px;background-image:radial-gradient(120% 90% at 50% 15%,#ffffff38,#ffffff0a 55%,#0000002e);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -3px 4px #00000066,0 0 0 2px #0b0c0e,0 4px 4px #000a;text-shadow:0 1px 1px #0008}
+.g.z button{text-shadow:none}
+.g button:active,#scan:active,#edit:active{transform:translateY(2px) scale(.96);box-shadow:inset 0 2px 6px #000a,0 0 0 2px #0b0c0e}
+.editing [data-u]{outline:2px dashed #ffd35c;outline-offset:1px}
+.editing #edit{background-color:#ffd35c;color:#111}
+dialog{width:min(92vw,400px);background:#2d3035;color:#eee;border:1px solid #666;border-radius:12px;padding:14px}
+dialog input,dialog textarea{width:100%;margin:4px 0 10px;padding:8px;font:14px system-ui;background:#101113;color:#eee;border:1px solid #666;border-radius:6px}
+dialog button{padding:0 12px;margin:0 4px 6px 0;background:#101113}
+#k{flex:none}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){
+main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) clamp(520px,48vw,760px);grid-template-rows:auto minmax(0,1fr);column-gap:14px;padding-left:14px;padding-right:14px}
+header{grid-column:1/-1}
+#d{height:auto;min-height:0;font-size:15px}
+#d.full{height:100dvh}
+.row{grid-template-columns:48px 64px 1fr}
+#k{min-height:0;overflow:auto;padding:0 3px 6px}
+.g button,.g.z button{height:clamp(28px,4.8dvh,46px);font-size:11px}
+h2{font-size:11px}
+#scan{height:44px}
+}
+body{background:#08090a}
+main{height:calc(100dvh - 10px);min-height:0;margin:5px auto;padding:calc(env(safe-area-inset-top) + 7px) 9px calc(env(safe-area-inset-bottom) + 9px);border-radius:22px 22px 30px 30px;border:3px solid #6d7178;border-bottom-color:#3a3d42;border-right-color:#4a4e54;background:linear-gradient(165deg,#34373d,#24262a 40%,#1b1d20);box-shadow:inset 0 0 0 3px #111316,inset 0 2px 8px #ffffff1f}
+.cols,#k{--case:#222428}
+.unit{flex:none;position:relative;border:1px solid #c9ccd14d;border-radius:8px;padding:8px 3px 6px;margin-top:8px}
+.unit h2{position:absolute;top:-6px;left:8px;margin:0;padding:0 5px;background:var(--case,#222428);line-height:12px;white-space:nowrap}
+.cols{gap:5px}
+@media (orientation:landscape) and (min-width:900px) and (min-height:500px){main{padding:12px 18px 16px}}
+</style></head><body><main>
+<header>M15C4T0N1C<button id="edit">Tasten ändern</button></header>
+<div id="d"><div id="f"></div><div class="bar">&gt; STROM [antippen: Vollbild]</div><div id="s"></div></div><div id="k">
+<div class="unit m"><h2 class="m">Messwerte</h2><div class="g m" style="--n:6"><button data-u="gml.noaa.gov/ccgg/trends/">CO2</button><button data-u="carbonmonitor.org/">CO2²</button><button data-u="gml.noaa.gov/ccgg/trends_ch4/">CH4</button><button data-u="www.meereisportal.de/karten-grafiken/jahresgaenge/jahresgaenge-fuer-zeitraeume-ihrer-wahl-startmonat-januar">ICE</button><button data-u="nsidc.org/sea-ice-today">NSIDC</button><button data-u="wgms.ch/">GLACIER</button><button data-u="rapid.ac.uk/data">AMOC</button><button data-u="coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/outlook_cfs.php">CORAL</button><button data-u="science.nasa.gov/climate-change/">VITAL</button><button data-u="atlas.climate.copernicus.eu/">ATLAS</button><button data-u="climatereanalyzer.org/">REANLY</button><button data-u="app.electricitymaps.com/">E.MAP</button></div></div><div class="cols"><section><div class="unit x"><h2 class="x">Gefahren</h2><div class="g x" style="--n:2"><button data-u="rsoe-edis.org/">RSOE</button><button data-u="disasteralert.pdc.org/">PDC</button><button data-u="www.gdacs.org/">GDACS</button><button data-u="erccportal.jrc.ec.europa.eu/">ECHO</button><button data-u="zoom.earth/">ZOOM</button><button data-u="earth.nullschool.net/#current/wind/surface/level/orthographic=-345.00,0.00,441">WIND</button><button data-u="sites.research.google/floods/">FLOOD</button><button data-u="www.accuweather.com/de/hurricane">HURRIC</button><button data-u="firms.modaps.eosdis.nasa.gov/">FIRMS</button><button data-u="earthquake.usgs.gov/earthquakes/map/">BEBEN</button><button data-u="www.ufz.de/duerremonitor">DÜRRE</button><button data-u="pulse.copernicus.eu/">COPERN</button></div></div><div class="unit p"><h2 class="p">Preise und Ketten</h2><div class="g p" style="--n:2"><button data-u="www.fao.org/faostat/en/#data">FAOSTAT</button><button data-u="www.fao.org/worldfoodsituation/foodpricesindex/en/">FAO-IDX</button><button data-u="www.destatis.de/DE/ZahlenFakten/GesamtwirtschaftUmwelt/Preise/FAQ/Verbraucherpreise/Inflationsrate.html">DESTATIS</button><button data-u="www.newyorkfed.org/research/policy/gscpi">GSCPI</button></div></div></section><section><div class="unit z"><h2 class="z">Zeitungen</h2><div class="g z" style="--n:2"><button data-u="www.spiegel.de/thema/klimawandel/">SPIEGEL</button><button data-u="www.sueddeutsche.de/suche?search=Klimawandel">SZ</button><button data-u="www.zeit.de/suche/index?q=Klimawandel">ZEIT</button><button data-u="www.faz.net/suche/">FAZ</button><button data-u="www.tagesschau.de/suche#/?searchText=Klimawandel">TAGESSCH.</button><button data-u="www.merkur.de/suche/?tt=1&qr=Klimawandel">MERKUR</button><button data-u="www.theguardian.com/environment/climate-crisis">GUARDIAN</button><button data-u="www.reuters.com/site-search/?query=Climate+change">REUTERS</button><button data-u="www.bbc.com/future-planet/">BBC</button><button data-u="www.klimareporter.de/">KLIMAREP.</button><button data-u="www.dw.com/de/klima/s-30367">DW</button><button data-u="de.euronews.com/green/">EURONEWS</button><button data-u="www.carbonbrief.org/">C.BRIEF</button><button data-u="www.climatechangenews.com/">CCN</button><button data-u="ens-newswire.com/">ENS</button><button data-u="epo.de/16980-epo-de-klimakrisentagebuch/">TAGEBUCH</button></div></div></section><section><div class="unit f"><h2 class="f">Forschung</h2><div class="g f" style="--n:2"><button data-u="www.nature.com/">NATURE</button><button data-u="phys.org/earth-news/">PHYS</button><button data-u="www.atmospheric-chemistry-and-physics.net/">ACP</button><button data-u="agupubs.onlinelibrary.wiley.com/journal/23284277">E.FUT</button><button data-u="idw-online.de/">IDW</button><button data-u="eartharxiv.org/">ARXIV</button><button data-u="skepticalscience.com/">SKEPSCI</button><button data-u="e360.yale.edu/">YALE</button><button data-u="www.globalforestwatch.org/">WALD</button><button data-u="www.earthdata.nasa.gov/">EARTHD</button><button data-u="start.me/p/KM6Lmz/">START</button><button data-u="#inst">INSTIT</button></div></div><div class="unit k"><h2 class="k">Kanäle</h2><div class="g k" style="--n:2"><button data-u="tg://resolve?domain=news_climate25">CLIM25</button><button data-u="tg://resolve?domain=Disaster_News">DISAST</button><button data-u="tg://resolve?domain=GCC_report">GCC</button><button data-u="www.reddit.com/r/climate/">r/clim</button><button data-u="www.reddit.com/r/ClimateNews/">r/news</button><button data-u="www.reddit.com/r/Klimawandel/">r/klima</button><button data-u="www.reddit.com/r/collapse/">r/coll</button></div></div></section></div><button id="scan" data-u="#scan">SCAN_NET: Suche der letzten 7 Tage</button>
+</div></main>
+<dialog id="dlg"><label>Beschriftung<input id="l" maxlength="10"></label><label>Link<input id="u" inputmode="url" autocapitalize="off"></label>
+<button id="ok">Speichern</button><button id="std">Original</button><button id="no">Abbrechen</button>
+<details><summary>Sicherung aller Änderungen</summary><textarea id="bk" rows="3"></textarea><button id="imp">Diesen Text einspielen</button></details></dialog><script>
+const $=i=>document.getElementById(i),d=$('d'),s=$('s');
+const E=[['14:12','KAT','Beispiel: Erdrutsch sperrt Bergstraße'],['13:40','KETTE','Beispiel: Niedrigwasser bremst Frachtschiffe'],['11:05','STUDIE','Beispiel: Neuer Preprint zum Permafrost'],['09:30','PREIS','Beispiel: Neue Inflationszahlen erschienen'],['08:15','KAT','Beispiel: Sturzflut nach Starkregen'],['07:02','STUDIE','Beispiel: Studie zu Hitzewellen'],['06:20','KETTE','Beispiel: Ernteausfall verzögert Lieferungen']];
+function show(t){s.innerHTML=E.filter(e=>!t||e[1]==t).map(e=>`<div class="row ${e[1]}"><span>${e[0]}</span><b>${e[1]}</b><span>${e[2]}</span></div>`).join('')}
+[['ALLE',''],['KAT','KAT'],['STUDIE','STUDIE'],['PREIS','PREIS'],['KETTE','KETTE'],['SCHLIESSEN','x']].forEach(([l,v])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>v=='x'?d.classList.remove('full'):show(v);$('f').append(b)});
+d.onclick=e=>{if(!e.target.closest('a,button'))d.classList.toggle('full')};
+const I=[['PIK Potsdam','www.pik-potsdam.de/'],['Umweltbundesamt','www.umweltbundesamt.de/'],['Geomar','www.geomar.de/'],['AWI Bremerhaven','www.awi.de/'],['DWD','www.dwd.de/'],['World Weather Attribution','www.worldweatherattribution.org/'],['IPCC','www.ipcc.ch/'],['NOAA','www.noaa.gov/'],['WMO','wmo.int/']];
+const KEY='klimarechner-tasten';
+let M={};try{M=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const keys=[...document.querySelectorAll('[data-u]')];
+keys.forEach(b=>{b.dataset.id=b.textContent;b.dataset.l=b.textContent;b.dataset.d=b.dataset.u});
+const full=u=>/^(#|tg:|https?:)/i.test(u)?u:'https://'+u;
+function paint(){keys.forEach(b=>{const m=M[b.dataset.id];b.textContent=m?m.l:b.dataset.l;b.dataset.u=m?m.u:b.dataset.d})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){alert('Speichern nicht möglich')}paint()}
+let cur;
+$('edit').onclick=()=>{const on=document.body.classList.toggle('editing');$('edit').textContent=on?'Fertig':'Tasten ändern'};
+function scan(){const q=prompt('Suchbegriff (letzte 7 Tage):');if(!q)return;
+const f='spiegel.de zeit.de sueddeutsche.de tagesschau.de reuters.com theguardian.com klimareporter.de nature.com phys.org pik-potsdam.de reddit.com/r/collapse'.split(' ').map(x=>'site:'+x).join(' OR ');
+window.open('https://www.startpage.com/sp/search?with_date=w&query='+encodeURIComponent(q+' ('+f+')'),'_blank')}
+keys.forEach(b=>b.onclick=()=>{const u=b.dataset.u;
+if(document.body.classList.contains('editing')){cur=b;$('l').value=b.textContent;$('u').value=u;$('bk').value=JSON.stringify(M);$('dlg').showModal();return}
+if(u=='#scan')return scan();
+if(u=='#inst'){s.innerHTML=I.map(i=>`<p><a style="color:#ffd35c" target="_blank" href="https://${i[1]}">${i[0]}</a></p>`).join('')+'<p><button id="back">Zurück zum Strom</button></p>';$('back').onclick=e=>{e.stopPropagation();show('')};d.scrollTop=0;return}
+const v=full(u);v.startsWith('tg:')?location.href=v:window.open(v,'_blank')});
+$('ok').onclick=()=>{const l=$('l').value.trim(),u=$('u').value.trim();if(!l||!u)return;M[cur.dataset.id]={l,u};save();$('dlg').close()};
+$('std').onclick=()=>{delete M[cur.dataset.id];save();$('dlg').close()};
+$('no').onclick=()=>$('dlg').close();
+$('imp').onclick=()=>{try{const x=JSON.parse($('bk').value);if(!x||Object.values(x).some(v=>!v.l||!v.u))throw 0;M=x;save();$('dlg').close()}catch(e){alert('Text ist keine gültige Sicherung')}};
+paint();
+show('');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
